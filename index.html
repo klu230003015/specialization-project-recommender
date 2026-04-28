@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta
+    name="description"
+    content="SkillSprint Studio is an interactive internship preparation planner for aspiring frontend developers."
+  >
+  <title>SkillSprint Studio | Internship Prep Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Sora:wght@600;700&display=swap"
+    rel="stylesheet"
+  >
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header" id="top">
+    <div class="container header-wrap">
+      <a class="brand" href="#top">SkillSprint Studio</a>
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-label="Open menu"
+        aria-expanded="false"
+        aria-controls="site-nav"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <a href="#planner">Planner</a>
+        <a href="#recommendation">Recommendations</a>
+        <a href="#missions">Missions</a>
+        <a href="#tracker">Tracker</a>
+        <a href="#showcase">Showcase</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Interactive frontend concept</p>
+          <h1>A smarter way for students to plan, build, and present internship-ready work.</h1>
+          <p class="hero-text">
+            SkillSprint Studio is a mini frontend productivity app for aspiring developers. It combines
+            sprint planning, project tracking, and portfolio positioning into one clean dashboard.
+          </p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#planner">Plan My Sprint</a>
+            <a class="button button-secondary" href="#showcase">See Project Value</a>
+          </div>
+          <ul class="hero-points">
+            <li>Responsive app-style interface</li>
+            <li>JavaScript-driven interactions</li>
+            <li>Built for internship storytelling</li>
+          </ul>
+        </div>
+        <div class="hero-panel">
+          <div class="score-card">
+            <p class="score-label">Readiness score</p>
+            <div class="score-ring" aria-hidden="true">
+              <span id="scoreValue">72%</span>
+            </div>
+            <p class="score-copy">Based on your selected learning path, weekly consistency, and project depth.</p>
+          </div>
+          <div class="pulse-card">
+            <p>Current sprint focus</p>
+            <strong>Responsive Landing Page + JavaScript Form Logic</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section planner-section" id="planner">
+      <div class="container section-grid">
+        <div class="section-intro">
+          <p class="eyebrow">Sprint planner</p>
+          <h2>Pick your goal and generate a weekly build path.</h2>
+          <p>
+            This section shows recruiter-friendly thinking: breaking a large learning goal into smaller,
+            realistic development tasks.
+          </p>
+        </div>
+        <div class="planner-card">
+          <div class="goal-options" role="list" aria-label="Learning tracks">
+            <button class="goal-chip is-active" data-track="frontend" type="button">Frontend Core</button>
+            <button class="goal-chip" data-track="portfolio" type="button">Portfolio Upgrade</button>
+            <button class="goal-chip" data-track="interview" type="button">Interview Prep</button>
+          </div>
+          <div class="plan-output">
+            <h3 id="trackTitle">Frontend Core Sprint</h3>
+            <p id="trackSummary">
+              Build a strong base in HTML, CSS, and JavaScript by completing one polished interface and one interactive feature.
+            </p>
+            <ul id="trackTasks" class="task-list">
+              <li>Write semantic page structure and accessible navigation</li>
+              <li>Create responsive layouts with reusable CSS patterns</li>
+              <li>Add one useful JavaScript interaction with validation</li>
+              <li>Refine final output for portfolio presentation</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section recommendation-section" id="recommendation">
+      <div class="container section-grid">
+        <div class="section-intro">
+          <p class="eyebrow">Project recommender</p>
+          <h2>Get project ideas based on specialization and available resources.</h2>
+          <p>
+            This makes the app feel more practical. Instead of generic advice, it suggests a suitable
+            project type, what tools you need, and the exact path to start building.
+          </p>
+        </div>
+        <div class="planner-card recommendation-card">
+          <div class="selector-grid">
+            <div class="selector-group">
+              <label for="specialization">Specialization</label>
+              <select id="specialization">
+                <option value="frontend">Frontend Development</option>
+                <option value="uiux">UI/UX Design</option>
+                <option value="fullstack">Full Stack Basics</option>
+              </select>
+            </div>
+            <div class="selector-group">
+              <label for="resourceLevel">Resources available</label>
+              <select id="resourceLevel">
+                <option value="basic">Basic: laptop and free tools</option>
+                <option value="moderate">Moderate: design tools and more time</option>
+                <option value="advanced">Advanced: strong time, tooling, and hosting</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="recommendation-output">
+            <div class="recommendation-head">
+              <p class="mini-label">Recommended build</p>
+              <h3 id="projectName">Interactive Frontend Challenge Hub</h3>
+            </div>
+            <p id="projectPitch" class="recommendation-copy">
+              Build a dashboard that suggests mini coding challenges, tracks completion, and helps learners organize project practice.
+            </p>
+
+            <div class="recommendation-columns">
+              <div class="resource-box">
+                <h4>Resources to use</h4>
+                <ul id="resourceList" class="task-list">
+                  <li>VS Code or any code editor</li>
+                  <li>HTML, CSS, and JavaScript</li>
+                  <li>Free icons and browser dev tools</li>
+                </ul>
+              </div>
+              <div class="resource-box">
+                <h4>Execution steps</h4>
+                <ol id="executionList" class="task-list ordered-list">
+                  <li>Sketch the user flow and content blocks</li>
+                  <li>Build the structure with semantic HTML</li>
+                  <li>Add responsive styling and one useful interaction</li>
+                  <li>Write a short README and publish it on GitHub</li>
+                </ol>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="missions">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Mission board</p>
+          <h2>Turn practice into visible progress.</h2>
+        </div>
+        <div class="mission-grid">
+          <article class="mission-card">
+            <span class="mission-tag">HTML</span>
+            <h3>Structure Sprint</h3>
+            <p>Create a semantic page with forms, tables, and section hierarchy.</p>
+          </article>
+          <article class="mission-card">
+            <span class="mission-tag">CSS</span>
+            <h3>Responsive Polish</h3>
+            <p>Design an interface that adapts smoothly across mobile and desktop screens.</p>
+          </article>
+          <article class="mission-card">
+            <span class="mission-tag">JS</span>
+            <h3>Interaction Layer</h3>
+            <p>Add practical features like filters, toggles, validation, and progress updates.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section tracker-section" id="tracker">
+      <div class="container tracker-grid">
+        <div class="habit-card">
+          <p class="eyebrow">Consistency tracker</p>
+          <h2>Mark your build streak.</h2>
+          <p>Click a day when you complete your practice session. The app updates your momentum live.</p>
+          <div class="streak-board" id="streakBoard" aria-label="Weekly progress board">
+            <button class="day-tile" type="button">Mon</button>
+            <button class="day-tile" type="button">Tue</button>
+            <button class="day-tile" type="button">Wed</button>
+            <button class="day-tile" type="button">Thu</button>
+            <button class="day-tile" type="button">Fri</button>
+            <button class="day-tile" type="button">Sat</button>
+            <button class="day-tile" type="button">Sun</button>
+          </div>
+          <p class="streak-copy"><strong id="streakCount">0</strong> days completed this week.</p>
+        </div>
+
+        <div class="progress-card">
+          <p class="eyebrow">Project depth</p>
+          <h2>Show what your app includes.</h2>
+          <div class="checklist">
+            <label class="check-item">
+              <input type="checkbox" checked>
+              <span>Semantic HTML layout</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" checked>
+              <span>Responsive CSS system</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox">
+              <span>Interactive JavaScript features</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox">
+              <span>Portfolio-ready project description</span>
+            </label>
+          </div>
+          <div class="meter">
+            <div class="meter-fill" id="meterFill"></div>
+          </div>
+          <p class="meter-copy" id="meterCopy">50% complete. Add more product depth to make the project stand out.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section showcase-section" id="showcase">
+      <div class="container showcase-grid">
+        <div class="section-intro">
+          <p class="eyebrow">Why this stands out</p>
+          <h2>A project that looks more product-minded than a standard landing page.</h2>
+          <p>
+            Instead of only presenting static content, this concept shows UI thinking, interactivity,
+            state changes, and user-focused workflows. That usually reads stronger in internship screening.
+          </p>
+        </div>
+        <div class="showcase-card">
+          <h3>Recruiter-facing value</h3>
+          <ul class="value-list">
+            <li>Shows clean structure and planning logic</li>
+            <li>Demonstrates responsive design and component thinking</li>
+            <li>Uses JavaScript for useful interactions, not decoration</li>
+            <li>Feels original enough to be memorable in applications</li>
+          </ul>
+          <a class="button button-primary" href="https://github.com/klu230003015" target="_blank" rel="noreferrer">Add to GitHub Profile</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-wrap">
+      <div>
+        <a class="brand footer-brand" href="#top">SkillSprint Studio</a>
+        <p>Designed to make internship preparation look intentional, organized, and product-driven.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#planner">Planner</a>
+        <a href="#recommendation">Recommendations</a>
+        <a href="#tracker">Tracker</a>
+        <a href="#showcase">Showcase</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
